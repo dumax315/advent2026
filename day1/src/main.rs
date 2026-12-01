@@ -26,7 +26,7 @@ impl PartialOrd for FrequencyEntry {
 
 
 fn main() -> io::Result<()> {
-    let input = fs::read_to_string("input.txt").unwrap();
+    let input = fs::read_to_string("input.txt")?;
     // println!("{:?}", lines);
 
     let mut frq = [0; 1000];
