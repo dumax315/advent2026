@@ -1,19 +1,19 @@
-use std::fs::File;
-use std::io::{self, BufRead, BufReader};
-use std::path::Path;
+use std::fs::{self};
+use std::io::{self};
 
-fn read_lines(filename: impl AsRef<Path>) -> io::Result<Vec<String>> {
-    let file = File::open(filename)?;
-    let reader = BufReader::new(file);
-    reader.lines().collect()
-}
+// fn read_lines(filename: impl AsRef<Path>) -> io::Result<Vec<String>> {
+//     let file = File::open(filename)?;
+//     let reader = BufReader::new(file);
+//     reader.lines().collect()
+// }
 
 fn main() -> io::Result<()> {
-    let lines: Vec<String> = read_lines("input.txt")?;
+    // let lines: Vec<String> = read_lines("input.txt")?;
+    let input = fs::read_to_string("input.txt").unwrap();
     // println!("{:?}", lines);
     let mut res = 0;
 
-    for line in lines {
+    for line in input.lines() {
         let words: Vec<&str> = line.split(' ').collect();
         println!("{words:?}");
         res += words
