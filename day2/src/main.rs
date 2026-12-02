@@ -32,6 +32,7 @@ fn main() -> io::Result<()> {
     let mut res = 0;
     
     let mut pos = 'r';
+    let mut frq = HashMap::new();
 
     for i in  0..chs.len() {
         // println!("{}", chs[i]);
@@ -40,9 +41,32 @@ fn main() -> io::Result<()> {
             .get(&chs[i])
             .unwrap();
         pos = chs[i];
+        frq.insert(chs[i], frq.get(&chs[i]).unwrap_or(&0) + 1,);
     }
 
     println!(" result = {res}");
+
+    println!("pt {frq:#?}");
+
+    let mut res2 = 0;
+
+    for e in frq {
+
+        res2 += e.1 - 1;
+    }
+
+    res2 *= 6; 
+
+    res2 += 5 * 3; // switch from r to o, o to y, b to v
+
+    res2 += 4; // switch from y to b
+
+    res2 += 6; // start on an r
+
+   println!("{res2}");
+
+
+
 
     Ok(())
 }
