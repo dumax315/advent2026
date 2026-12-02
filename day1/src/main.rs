@@ -1,8 +1,7 @@
-use std::fs::{self};
-use std::io::{self};
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
-
+use std::fs::{self};
+use std::io::{self};
 
 #[derive(Copy, Clone, Eq, PartialEq, Debug)]
 struct FrequencyEntry {
@@ -12,7 +11,9 @@ struct FrequencyEntry {
 
 impl Ord for FrequencyEntry {
     fn cmp(&self, other: &Self) -> Ordering {
-        other.frq.cmp(&self.frq)
+        other
+            .frq
+            .cmp(&self.frq)
             .then_with(|| self.num.cmp(&other.num))
     }
 }
@@ -23,7 +24,6 @@ impl PartialOrd for FrequencyEntry {
         Some(self.cmp(other))
     }
 }
-
 
 fn main() -> io::Result<()> {
     let input = fs::read_to_string("input.txt")?;
@@ -40,26 +40,27 @@ fn main() -> io::Result<()> {
             .parse::<i32>()
             .unwrap();
 
-        frq[num as usize]+=1;
+        frq[num as usize] += 1;
     }
-    
+
     let nums: Vec<FrequencyEntry> = frq
         .iter()
         .enumerate()
         .filter(|item| *item.1 > 0)
-        .map(|item| FrequencyEntry {num: item.0, frq: *item.1 * -1})
+        .map(|item| FrequencyEntry {
+            num: item.0,
+            frq: *item.1 * -1,
+        })
         .collect();
 
     let mut heap = BinaryHeap::from(nums);
-    
-    let mut minheap = BinaryHeap::from_iter(
-        frq
-        .iter()
-        .enumerate()
-        .filter(|item| *item.1 > 0)
-        .map(|item| FrequencyEntry {num: item.0, frq: *item.1})
-        );
 
+    let mut minheap = BinaryHeap::from_iter(frq.iter().enumerate().filter(|item| *item.1 > 0).map(
+        |item| FrequencyEntry {
+            num: item.0,
+            frq: *item.1,
+        },
+    ));
 
     // nums.sort();
     //
