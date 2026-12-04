@@ -18,30 +18,24 @@ fn main() -> io::Result<()> {
 
         sub_m.insert(pattern[i], 6);
         for j in 1..6 {
-            sub_m.insert(pattern[i+j], j);
+            sub_m.insert(pattern[i + j], j);
         }
 
-        m.insert(
-            pattern.get(i).unwrap(),
-            sub_m,
-        );
+        m.insert(pattern.get(i).unwrap(), sub_m);
     }
 
     // println!("{:#?}", m);
 
     let mut res = 0;
-    
+
     let mut pos = 'r';
     let mut frq = HashMap::new();
 
-    for i in  0..chs.len() {
+    for i in 0..chs.len() {
         // println!("{}", chs[i]);
-        res += m.get(&pos)
-            .unwrap()
-            .get(&chs[i])
-            .unwrap();
+        res += m.get(&pos).unwrap().get(&chs[i]).unwrap();
         pos = chs[i];
-        frq.insert(chs[i], frq.get(&chs[i]).unwrap_or(&0) + 1,);
+        frq.insert(chs[i], frq.get(&chs[i]).unwrap_or(&0) + 1);
     }
 
     println!(" result = {res}");
@@ -51,11 +45,12 @@ fn main() -> io::Result<()> {
     let mut res2 = 0;
 
     for e in frq {
-
         res2 += e.1 - 1;
     }
 
-    res2 *= 6; 
+    res2 *= 6;
+
+    let mut keys: Vec<char> = frq.into_keys().collect();
 
     res2 += 5 * 3; // switch from r to o, o to y, b to v
 
@@ -63,10 +58,7 @@ fn main() -> io::Result<()> {
 
     res2 += 6; // start on an r
 
-   println!("{res2}");
-
-
-
+    println!("{res2}");
 
     Ok(())
 }
